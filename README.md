@@ -14,6 +14,25 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000/ in your browser.
 
+## Deploy on Render Free
+
+Create a Render Web Service manually and choose the Free instance type.
+
+```text
+Build Command: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+Start Command: gunicorn config.wsgi:application
+```
+
+Environment variables:
+
+```text
+DEBUG=False
+SECRET_KEY=<a long random secret>
+ALLOWED_HOSTS=.onrender.com,localhost,127.0.0.1
+```
+
+For a free demo, leave `DATABASE_URL` unset. The app will use SQLite.
+
 ## Features
 
 - Create, edit, and delete tasks
