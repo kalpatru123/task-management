@@ -1,0 +1,47 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Tasks | Task Management{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <h1>Tasks</h1>
+        <p>{{ open_count }} open, {{ complete_count }} complete</p>
+    </div>
+    <div class="filters" aria-label="Task filters">
+        <a class="{% if status == 'open' %}active{% endif %}" href="?status=open">Open</a>
+        <a class="{% if status == 'complete' %}active{% endif %}" href="?status=complete">Done</a>
+        <a class="{% if status == 'all' %}active{% endif %}" href="?status=all">All</a>
+    </div>
+</section>
+
+<section class="task-list" aria-label="Tasks">
+    {% for task in tasks %}
+        <article class="task-card {% if task.is_complete %}complete{% endif %}">
+            <div class="task-main">
+                <div class="task-title-row">
+                    <h2>{{ task.title }}</h2>
+                    <span class="priority {{ task.priority }}">{{ task.get_priority_display }}</span>
+                </div>
+                {% if task.description %}
+                    <p>{{ task.description }}</p>
+                {% endif %}
+                <div class="meta">
+                    <span>{% if task.due_date %}Due {{ task.due_date }}{% else %}No due date{% endif %}</span>
+                    <span>{% if task.is_complete %}Complete{% else %}Open{% endif %}</span>
+                </div>
+            </div>
+            <div class="actions">
+                <a class="button" href="{% url 'tasks:update' task.pk %}">Edit</a>
+                <a class="button danger" href="{% url 'tasks:delete' task.pk %}">Delete</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>No tasks here yet.</h2>
+            <p>Create your first task to start organizing the work.</p>
+            <a class="button primary" href="{% url 'tasks:create' %}">Create task</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}
